@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.phh119.omok",
+      "sha256_cert_fingerprints": [
+        "B3:65:05:E4:84:9A:D8:6C:FE:01:90:E6:83:03:51:70:C6:24:92:ED:68:E8:1A:85:4F:01:04:96:CF:CA:6F:68",
+        "A4:CE:67:51:F7:8D:D1:FC:84:76:5C:00:35:2E:B7:69:6A:8D:D0:5D:5F:E4:6E:B7:1C:3E:A8:C5:DB:03:83:C2"
+      ]
+    }
+  }
+]

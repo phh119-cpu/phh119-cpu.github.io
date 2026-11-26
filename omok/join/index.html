@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오목육목 · 방 초대</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#efe7dc;color:#2a221c;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{background:#fbf7ef;border-radius:24px;padding:28px 24px;width:min(88vw,380px);box-shadow:0 8px 28px rgba(80,50,10,.18);text-align:center}
+.icon{width:72px;height:72px;border-radius:18px;margin:0 auto 10px;background:#e2b36b;display:flex;align-items:center;justify-content:center}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:#7a6a55;font-size:15px;margin:0 0 18px;line-height:1.5}
+.code{font-size:34px;letter-spacing:10px;font-weight:800;margin:4px 0 20px}
+.btn{display:block;text-decoration:none;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;margin:10px 0;cursor:pointer;width:100%;box-sizing:border-box}
+.main{background:#2f6b3f;color:#fff}
+.sec{background:#e9dfd0;color:#2a221c}
+.note{color:#8c7d68;font-size:13px;line-height:1.5;margin-top:14px}
+.ok{color:#2f6b3f;font-size:14px;min-height:1.4em;margin-top:6px}
+</style></head><body>
+<div class="card">
+  <div class="icon"><svg width="48" height="48" viewBox="0 0 48 48"><g stroke="#5a3a17" stroke-width="2.4"><path d="M10 16h28M10 24h28M10 32h28M16 10v28M24 10v28M32 10v28"/></g><circle cx="20" cy="28" r="6" fill="#161210"/><circle cx="30" cy="18" r="6" fill="#fff" stroke="#9a8a75"/></svg></div>
+  <h1 id="t">오목육목 대전 초대</h1>
+  <p class="sub" id="s">친구가 오목육목 방에 초대했어요.</p>
+  <div class="code" id="code"></div>
+  <a class="btn main" id="open" href="#">앱에서 참가하기</a>
+  <a class="btn sec" id="store" href="#">Play 스토어에서 받기</a>
+  <div class="ok" id="ok"></div>
+  <p class="note" id="n">앱을 설치한 뒤 열면, 이 방에 참가할지 물어봐요.</p>
+</div>
+<script>
+// 오목육목 방 초대 페이지 (11-26): 앱이 있으면 대개 이 페이지 없이 바로 앱이 열려요(App Links).
+// 카카오톡 안 브라우저처럼 바로 안 열리면 여기서 '앱에서 참가하기', 앱이 없으면 'Play 스토어에서 받기'.
+// 버튼을 누를 때 방 번호를 복사해 둬서, 설치 뒤 앱을 열면 이 방에 들어갈지 물어봐요.
+(function(){
+  var P='com.phh119.omok', STORE='https://play.google.com/store/apps/details?id='+P;
+  var q=new URLSearchParams(location.search), room=(q.get('room')||'').toUpperCase();
+  if(!/^[A-Z0-9]{4}$/.test(room)) room='';
+  var L=(navigator.language||'ko').toLowerCase(), lang=L.indexOf('ko')==0?'ko':L.indexOf('ja')==0?'ja':(L.indexOf('zh')==0?((/tw|hk|mo|hant/).test(L)?'zht':'zh'):'en');
+  var T={
+    ko:{t:'오목육목 대전 초대',s:'친구가 오목육목 방에 초대했어요.',open:'앱에서 참가하기',store:'Play 스토어에서 받기',n:'앱을 설치한 뒤 열면, 이 방에 참가할지 물어봐요.',ok:'방 번호를 복사했어요',ios:'오목육목은 안드로이드 폰에서 할 수 있어요. 안드로이드 폰에서 이 링크를 열어 주세요.',bad:'방 번호가 없는 링크예요. 앱을 열고 친구에게 방 번호를 물어보세요.'},
+    en:{t:'Gomoku & Connect6 invite',s:'A friend invited you to a game room.',open:'Join in the app',store:'Get it on Google Play',n:'After installing, open the app and it will ask to join this room.',ok:'Room code copied',ios:'Gomoku & Connect6 is available on Android phones. Please open this link on an Android phone.',bad:'This link has no room code. Open the app and ask your friend for the code.'},
+    ja:{t:'五目・六目 対戦への招待',s:'友だちが対戦部屋に招待しています。',open:'アプリで参加する',store:'Google Play で入手',n:'インストール後にアプリを開くと、この部屋に参加するか聞かれます。',ok:'部屋番号をコピーしました',ios:'このアプリはAndroidスマホで遊べます。Androidスマホでこのリンクを開いてください。',bad:'部屋番号のないリンクです。アプリを開いて友だちに番号を聞いてください。'},
+    zh:{t:'五子棋·六子棋 对战邀请',s:'好友邀请你加入对战房间。',open:'在应用中加入',store:'在 Google Play 下载',n:'安装后打开应用，会询问是否加入这个房间。',ok:'已复制房间号',ios:'本应用可在 Android 手机上使用，请在 Android 手机上打开此链接。',bad:'此链接没有房间号。请打开应用并向好友询问房间号。'},
+    zht:{t:'五子棋·六子棋 對戰邀請',s:'好友邀請你加入對戰房間。',open:'在應用程式中加入',store:'在 Google Play 下載',n:'安裝後打開應用程式，會詢問是否加入這個房間。',ok:'已複製房間號碼',ios:'本應用程式可在 Android 手機上使用，請在 Android 手機上開啟此連結。',bad:'此連結沒有房間號碼。請打開應用程式並向好友詢問房間號碼。'}
+  }[lang];
+  document.documentElement.lang={ko:'ko',en:'en',ja:'ja',zh:'zh-CN',zht:'zh-TW'}[lang];
+  function $(i){return document.getElementById(i);}
+  $('t').textContent=T.t; $('s').textContent=T.s; $('open').textContent=T.open; $('store').textContent=T.store; $('n').textContent=T.n;
+  $('code').textContent=room;
+  var android=/android/i.test(navigator.userAgent);
+  if(!room){ $('s').textContent=T.bad; $('open').style.display='none'; $('n').style.display='none'; }
+  if(!android){ $('s').textContent=T.ios; $('open').style.display='none'; $('n').style.display='none'; }
+  // 앱이 알아보는 형태로 복사: 【 ABCD 】
+  function copy(){ if(!room) return; var txt='오목육목 【 '+room+' 】';
+    try{ navigator.clipboard.writeText(txt).then(function(){ $('ok').textContent=T.ok; },function(){}); }catch(e){} }
+  var fallback=STORE+'&referrer='+encodeURIComponent('room='+room);
+  $('open').href= room ? 'intent://join?room='+room+'#Intent;scheme=omokyukmok;package='+P+';S.browser_fallback_url='+encodeURIComponent(fallback)+';end' : '#';
+  $('store').href= android ? 'market://details?id='+P+(room?'&referrer='+encodeURIComponent('room='+room):'') : STORE;
+  $('open').addEventListener('click',copy); $('store').addEventListener('click',copy);
+})();
+</script>
+</body></html>
